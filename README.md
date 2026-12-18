@@ -1,0 +1,108 @@
+# Tipe Hari Layanan Sepeda Sewa Seoul: Kapan Ramai dan Seberapa Ramai
+
+Final Project Unsupervised Machine Learning · S1 Sains Data ITS · Gasal 2026/2027
+
+## Tujuan proyek
+
+Proyek ini mengelompokkan hari-hari layanan sepeda sewa Seoul untuk mendukung perencanaan armada. Pertanyaan
+analisisnya:
+
+> Bagaimana hari-hari layanan sepeda sewa Seoul dapat dikelompokkan untuk mendukung perencanaan armada, baik dari
+> sisi **kapan** permintaan memuncak dalam sehari maupun dari sisi **seberapa besar** permintaan pada kondisi cuaca,
+> musim, dan jenis hari tertentu?
+
+- **Unit observasi:** satu hari kalender, 352 hari (1 Des 2017 - 30 Nov 2018) setelah hari layanan tutup dikeluarkan.
+- **Lapis A, kapan ramai:** mengelompokkan bentuk kurva permintaan 24 jam (proporsi sewa per jam, jarak Hellinger).
+  Metode yang dibandingkan adalah K-means dan Ward.
+- **Lapis B, seberapa ramai:** mengelompokkan level permintaan harian bersama cuaca, musim, dan jenis hari
+  (7 variabel numerik + 2 kategorik). Metode yang dibandingkan adalah Gower-PAM dan K-prototypes.
+
+## Hasil utama
+
+| Lapis | Solusi terpilih | Kelompok yang ditemukan | Bukti utama |
+|---|---|---|---|
+| A | K-means, k = 3 | Komuter (216 hari), santai/libur (123), hari hujan (13) | Unggul atas Ward di semua indeks; semua cluster stabil (Jaccard ≥ 0,90) |
+| B | K-prototypes, k = 3, γ = 0,5 | Sepi-dingin (121 hari), sedang-hujan (47), ramai hangat-kering (184) | Silhouette Gower 0,324 vs 0,308 (PAM), Jaccard ≥ 0,98; Gower-PAM hanya menyalin musim |
+
+**Rekomendasi:**
+- Perawatan besar armada dijadwalkan di Desember-Februari, saat hampir semua hari berlevel sepi.
+- Redistribusi sebelum pukul 07.00 dan 16.00 pada hari komuter, dan sebelum pukul 15.00 pada hari santai.
+
+## Sumber dan akses data
+
+- **Dataset:** *Seoul Bike Sharing Demand*, UCI Machine Learning Repository,
+  https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand (lisensi CC BY 4.0).
+- **Isi:** 8.760 baris data per jam (jumlah sepeda disewa, cuaca, musim, hari libur, status layanan). Data berupa
+  agregat seluruh kota dan tidak memuat data pribadi.
+- **Cara mengakses** (otomatis di sel 0.3 notebook, dicoba berurutan):
+  1. Membaca `SeoulBikeData.csv` jika file sudah ada di folder yang sama dengan notebook.
+  2. Jika belum ada, mengunduh otomatis dari UCI.
+  3. Jika unduhan gagal dan notebook berjalan di Google Colab, muncul tombol untuk mengunggah file secara manual.
+
+## Tautan notebook
+
+*[tempel tautan Colab/GitHub/Kaggle yang dapat dibuka tanpa request access]*
+
+## Cara menjalankan analisis
+
+1. Buka `Final_Project_USML_Seoul_Bike.ipynb` di Google Colab.
+2. (Opsional) Unggah `SeoulBikeData.csv` ke panel *Files* Colab. Jika dilewati, notebook akan mengunduhnya sendiri.
+3. Pilih **Runtime → Run all**. Sel pertama memasang pustaka `kmodes` secara otomatis.
+4. Seluruh proses selesai sekitar 1-2 menit. Hasilnya:
+   - grafik di folder `figures/` (PNG 300 dpi);
+   - angka kunci di `outputs/ringkasan_angka.json`;
+   - label Lapis A dan Lapis B per hari di `outputs/label_harian.csv`;
+   - `requirements.txt` berisi versi pustaka yang dipakai.
+
+Untuk menjalankan di komputer sendiri: Python ≥ 3.10 dengan `numpy`, `pandas`, `scikit-learn`, `scipy`,
+`matplotlib`, `seaborn`, dan `kmodes` (`pip install numpy pandas scikit-learn scipy matplotlib seaborn kmodes`),
+lalu jalankan notebook dari atas ke bawah.
+
+## Alur notebook
+
+| Bagian | Isi |
+|---|---|
+| 0 | Instalasi, impor pustaka, akses data |
+| 1 | Rumusan masalah |
+| 2 | Load dan inspeksi data |
+| 3 | Persiapan data: hari tutup, agregasi harian, pemilihan variabel, representasi Hellinger, data campuran |
+| 4 | Lapis A: pemilihan k, stabilitas bootstrap, K-means vs Ward, profil dan jam ramai, scatter PCA |
+| 5 | Lapis B: jarak Gower, PAM, pemilihan k dan γ, Gower-PAM vs K-prototypes, uji visibilitas, profil level, scatter PCoA |
+| 6 | Hubungan kedua lapis |
+| 7 | Rekomendasi, satu keterbatasan, satu hal yang perlu diperiksa |
+| 8 | Ringkasan angka untuk infografis, deklarasi AI, dependensi, referensi |
+
+## Struktur berkas
+
+```
+Final_Project_USML_Seoul_Bike.ipynb   notebook utama, sudah dijalankan
+README.md                             dokumen ini
+Infografis_*.pdf                      infografis satu halaman
+SeoulBikeData.csv                     (opsional) data mentah dari UCI
+figures/, outputs/, requirements.txt  dibuat otomatis saat notebook dijalankan
+```
+
+## Anggota dan kontribusi
+
+| Nama | NRP | Kontribusi |
+|---|---|---|
+| Sharliz Mayalpen Zafirah | 5052241003 | *[isi kontribusi konkret, misalnya: merumuskan masalah, menyusun dan merevisi notebook, memeriksa interpretasi Lapis A]* |
+| Athaya Salsabila | 5052241004 | *[isi kontribusi konkret]* |
+| Nabila Chesaria | 5052241006 | *[isi kontribusi konkret]* |
+
+## Deklarasi penggunaan AI
+
+- **Alat:** Claude (Anthropic).
+- **Tujuan penggunaan:** membantu merancang alur analisis dan desain perbandingan metode, menulis dan merapikan kode,
+  menyusun draf interpretasi, serta menjelaskan konsep metode (jarak Hellinger, Gower, K-prototypes, stabilitas
+  bootstrap) kepada tim.
+- **Bagian yang dibantu:** kode dan narasi notebook bagian 3-8, draf rumusan masalah, dan draf README ini.
+- **Cara verifikasi oleh tim:**
+  - menjalankan ulang notebook dari awal di Google Colab;
+  - membaca dan menyunting ulang setiap interpretasi agar sesuai dengan tabel dan grafik output;
+  - menguji keputusan yang dipertanyakan tim, misalnya pengaruh memasukkan atau mengeluarkan radiasi dan
+    visibilitas, sebelum dipakai;
+  - mencocokkan setiap angka di infografis dengan `outputs/ringkasan_angka.json`;
+  - mengonsultasikan desain analisis pada sesi asistensi.
+
+Tim bertanggung jawab atas seluruh kode, analisis, visualisasi, dan kesimpulan yang dikumpulkan.
