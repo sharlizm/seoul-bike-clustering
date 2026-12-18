@@ -87,16 +87,16 @@ figures/, outputs/, requirements.txt  dibuat otomatis saat notebook dijalankan
 | Nama | NRP | Kontribusi |
 |---|---|---|
 | Sharliz Mayalpen Zafirah | 5052241003 | *[isi kontribusi konkret, misalnya: merumuskan masalah, menyusun dan merevisi notebook, memeriksa interpretasi Lapis A]* |
-| Athaya Salsabila | 5052241004 | *[isi kontribusi konkret]* |
 | Nabila Chesaria | 5052241006 | *[isi kontribusi konkret]* |
+| Amelia Widiastuti | 5052241003 | |
 
 ## Deklarasi penggunaan AI
 
 - **Alat:** Claude (Anthropic).
 - **Tujuan penggunaan:** membantu merancang alur analisis dan desain perbandingan metode, menulis dan merapikan kode,
-  menyusun draf interpretasi, serta menjelaskan konsep metode (jarak Hellinger, Gower, K-prototypes, stabilitas
+  menyusun draf interpretasi, serta menjelaskan konsep metode-metode yang belum terlalu dikuasai (jarak Hellinger, Gower, K-prototypes, stabilitas
   bootstrap) kepada tim.
-- **Bagian yang dibantu:** kode dan narasi notebook bagian 3-8, draf rumusan masalah, dan draf README ini.
+- **Bagian yang dibantu:** kode dan narasi notebook, draf rumusan masalah, dan draf README ini.
 - **Cara verifikasi oleh tim:**
   - menjalankan ulang notebook dari awal di Google Colab;
   - membaca dan menyunting ulang setiap interpretasi agar sesuai dengan tabel dan grafik output;
