@@ -41,7 +41,7 @@ analisisnya:
 
 ## Tautan notebook
 
-*[https://drive.google.com/file/d/1Fm9BJGOy_c-jgwGU7TLt3G9hpYQYxt0C/view?usp=sharing](Link Notebook Analisis Google Colab)*
+*[https://drive.google.com/file/d/1Fm9BJGOy_c-jgwGU7TLt3G9hpYQYxt0C/view?usp=sharing] (Link Notebook Analisis Google Colab)*
 
 ## Cara menjalankan analisis
 
