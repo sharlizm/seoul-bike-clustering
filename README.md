@@ -65,9 +65,9 @@ lalu jalankan notebook dari atas ke bawah.
 | 0 | Instalasi, impor pustaka, akses data |
 | 1 | Rumusan masalah |
 | 2 | Load dan inspeksi data |
-| 3 | Persiapan data: hari tutup, agregasi harian, pemilihan variabel, representasi Hellinger, data campuran |
+| 3 | Persiapan data: hari tutup, agregasi harian, pemilihan variabel, histogram kemiringan hujan dan salju, representasi Hellinger, data campuran |
 | 4 | Lapis A: pemilihan k, stabilitas bootstrap, K-means vs Ward, profil dan jam ramai, scatter PCA |
-| 5 | Lapis B: jarak Gower, PAM, pemilihan k dan γ, Gower-PAM vs K-prototypes, uji visibilitas, profil level, scatter PCoA |
+| 5 | Lapis B: jarak Gower, PAM, pemilihan k dan γ, stabilitas bootstrap k = 2-4, Gower-PAM vs K-prototypes, uji visibilitas, profil level, scatter PCoA |
 | 6 | Hubungan kedua lapis |
 | 7 | Rekomendasi, satu keterbatasan, satu hal yang perlu diperiksa |
 | 8 | Ringkasan angka untuk infografis, deklarasi AI, dependensi, referensi |
@@ -95,7 +95,7 @@ figures/, outputs/, requirements.txt  dibuat otomatis saat notebook dijalankan
 - **Alat:** Claude (Anthropic).
 - **Tujuan penggunaan:** membantu merancang alur analisis, merapikan dan memastikan kode tidak ada kekeliruan yang tidak disengaja,
   serta menjelaskan konsep metode-metode yang belum terlalu dikuasai (jarak Hellinger, Gower, K-prototypes, stabilitas
-  bootstrap, PCOA) kepada tim.
+  bootstrap, PCoA) kepada tim.
 - **Cara verifikasi oleh tim:**
   - menjalankan ulang notebook dari awal di Google Colab;
   - menguji keputusan yang dipertanyakan tim, misalnya pengaruh memasukkan atau mengeluarkan radiasi dan
