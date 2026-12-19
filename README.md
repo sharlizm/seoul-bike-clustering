@@ -2,7 +2,7 @@
 
 Final Project Unsupervised Machine Learning · S1 Sains Data ITS · Gasal 2026/2027
 
-# Kelompok 4
+# Kelompok 6
 ## Tujuan proyek
 
 Proyek ini mengelompokkan hari-hari layanan sepeda sewa Seoul untuk mendukung perencanaan armada. Pertanyaan
